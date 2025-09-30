@@ -1,0 +1,19 @@
+<div class="container mt-4">
+    <div *ngIf="filtered.length === 0 && searchQuery">
+      <p class="text-danger text-center fw-bold">No results found.</p>
+    </div>
+  
+    <div *ngIf="filtered.length > 0">
+      <p class="fw-semibold">Found {{ filtered.length }} result(s)</p>
+      <div class="list-group">
+        <a *ngFor="let site of filtered"
+           [href]="site.url"
+           class="list-group-item list-group-item-action shadow-sm mb-2 rounded"
+           target="_blank">
+          <h5 class="mb-1">{{ site.title }}</h5>
+          <p class="mb-1 text-muted">{{ site.description }}</p>
+        </a>
+      </div>
+    </div>
+  </div>
+  
